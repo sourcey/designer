@@ -1,0 +1,34 @@
+name: verify
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - run: bundle exec rake
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+      - run: npx --yes yarn@1.22.22 install --frozen-lockfile --ignore-scripts
+      - name: Check the packaged editor
+        run: |
+          npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
+          jq -r '.[0].files[].path' "$RUNNER_TEMP/pack.json" | sort > "$RUNNER_TEMP/pack-files"
+          missing="$(comm -23 <(git ls-files app/javascript/designer app/assets/stylesheets | sort) "$RUNNER_TEMP/pack-files")"
+          if [[ -n "$missing" ]]; then
+            echo "Missing from the package"
+            echo "$missing"
+            exit 1
+          fi

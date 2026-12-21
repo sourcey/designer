@@ -1,6 +1,6 @@
 source "https://rubygems.org"
-git_source(:github) { |repo_path| "https://github.com/#{repo_path}.git" }
 
 gemspec
 
-gem "rails", github: "rails/rails"
+gem "sqlite3", group: :test
+gem "sprockets-rails", group: :test

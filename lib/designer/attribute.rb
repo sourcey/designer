@@ -6,7 +6,9 @@ module Designer
 
     class_methods do
       def acts_as_designer(options = {})
-        serialize :elements, Array
+        # Keep the existing YAML array on the text column across Rails serialization APIs.
+        coder = ActiveRecord::Coders::YAMLColumn.new("elements", Array)
+        attribute :elements, ActiveRecord::Type::Serialized.new(ActiveRecord::Type::Text.new, coder)
 
         has_many_attached :attachments
       end

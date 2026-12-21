@@ -1,11 +1,11 @@
-import SimpleMDE from 'simplemde/dist/simplemde.min'
+import EasyMDE from 'easymde'
 import $ from 'jquery'
 
 export default class Editor {
   constructor(element) {
     let self = this
 
-    this.mde = new SimpleMDE({
+    this.mde = new EasyMDE({
       element: element,
       // forceSync: true,
       autoDownloadFontAwesome: false,
