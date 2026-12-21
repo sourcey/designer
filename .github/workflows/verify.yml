@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
-          ruby-version: '3.4.5'
+          ruby-version: '3.4'
           bundler-cache: true
       - run: bundle exec rake
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
