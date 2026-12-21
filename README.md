@@ -4,6 +4,8 @@ Design rich text markdown pages in Rails application.
 
 ## Installation
 
+The host app needs a text column named `elements`, Active Storage, Sprockets, and a Webpacker build that compiles Vue 2 single-file components. Configure the Vue loader and matching compiler in the host build. The editor imports EasyMDE and its stylesheet.
+
 Add the gem to your Gemfile
 
 ``
